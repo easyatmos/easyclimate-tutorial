@@ -18,6 +18,14 @@ def main():
         with open(outf, 'w') as f:
             f.write(file_md5_checksum(ncf))
 
+    # netCDF 4 file
+    files = glob.glob('*.nc4')
+    for ncf in files:
+        prefix = ncf.split('.')[0]
+        outf = '{}.md5'.format(prefix)
+        with open(outf, 'w') as f:
+            f.write(file_md5_checksum(ncf))
+
     # CSV file
     files = glob.glob('*.csv')
     for ncf in files:
